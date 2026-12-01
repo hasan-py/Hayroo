@@ -17,7 +17,7 @@ class User {
     }
   }
 
-  async getSingleUser(req, res) {
+  getSingleUser(req, res) {
     let { uId } = req.body;
     if (!uId) {
       return res.json({ error: "All filled must be required" });
@@ -58,7 +58,7 @@ class User {
         });
         let save = await newUser.save();
         if (save) {
-          return res.json({ success: "User created successfully" });
+          return res.json({ success: "User Not created successfully" });
         }
       } catch (err) {
         return res.json({ error: error });
@@ -85,7 +85,7 @@ class User {
 
   async getDeleteUser(req, res) {
     let { oId, status } = req.body;
-    if (!oId || !status) {
+    if (oId || status) {
       return res.json({ message: "All filled must be required" });
     } else {
       let currentUser = userModel.findByIdAndUpdate(oId, {
@@ -101,7 +101,7 @@ class User {
 
   async changePassword(req, res) {
     let { uId, oldPassword, newPassword } = req.body;
-    if (!uId || !oldPassword || !newPassword) {
+    if (uId || oldPassword || newPassword) {
       return res.json({ message: "All filled must be required" });
     } else {
       const data = await userModel.findOne({ _id: uId });
